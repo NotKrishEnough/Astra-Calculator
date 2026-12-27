@@ -113,9 +113,9 @@ public class MainActivity extends Activity {
         findViewById(R.id.converterButton).setBackground(rounded(function, 20, Color.TRANSPARENT));
         findViewById(R.id.historyButton).setBackground(rounded(panel, 50, outline));
         findViewById(R.id.themeButton).setBackground(rounded(panel, 50, outline));
-        findViewById(R.id.brandTitle).setTextColor(primary);
-        findViewById(R.id.brandSubtitle).setTextColor(muted);
-        findViewById(R.id.footerLabel).setTextColor(muted);
+        ((TextView)findViewById(R.id.brandTitle)).setTextColor(primary);
+        ((TextView)findViewById(R.id.brandSubtitle)).setTextColor(muted);
+        ((TextView)findViewById(R.id.footerLabel)).setTextColor(muted);
         expression.setTextColor(muted);
         result.setTextColor(primary);
         ((TextView)findViewById(R.id.converterButton)).setTextColor(secondary);
