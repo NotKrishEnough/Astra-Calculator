@@ -1,11 +1,35 @@
 <resources>
-    <style name="Key">
+    <style name="BaseKey">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">54dp</item>
         <item name="android:layout_columnWeight">1</item>
-        <item name="android:textSize">17sp</item>
-        <item name="android:textColor">#24304A</item>
-        <item name="android:backgroundTint">#FFFFFF</item>
+        <item name="android:layout_margin">4dp</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:fontFamily">sans</item>
         <item name="android:stateListAnimator">@null</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:padding">0dp</item>
+    </style>
+    <style name="NumberKey" parent="BaseKey">
+        <item name="android:textColor">#1D2942</item>
+        <item name="android:background">@drawable/key_number</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+    <style name="FunctionKey" parent="BaseKey">
+        <item name="android:textColor">#5575C7</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:background">@drawable/key_function</item>
+    </style>
+    <style name="OperatorKey" parent="BaseKey">
+        <item name="android:textColor">#5575C7</item>
+        <item name="android:background">@drawable/key_operator</item>
+    </style>
+    <style name="EqualsKey" parent="BaseKey">
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:background">@drawable/key_equals</item>
     </style>
 </resources>
