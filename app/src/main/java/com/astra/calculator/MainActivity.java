@@ -3,6 +3,8 @@ package com.astra.calculator;
 import android.app.*;
 import android.os.Bundle;
 import android.view.*;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.widget.*;
 import java.util.*;
 
@@ -25,6 +27,7 @@ public class MainActivity extends Activity {
         findViewById(R.id.historyButton).setOnClickListener(v -> showHistory());
         findViewById(R.id.themeButton).setOnClickListener(v -> toggleTheme());
         findViewById(R.id.converterButton).setOnClickListener(v -> showConverter());
+        applyTheme();
     }
 
     private void press(String key) {
@@ -80,14 +83,66 @@ public class MainActivity extends Activity {
 
     private void toggleTheme() {
         dark = !dark;
-        int bg = dark ? 0xFF111827 : 0xFFF4F6FA;
-        int fg = dark ? 0xFFF4F6FA : 0xFF172033;
-        findViewById(R.id.keypad).setBackgroundColor(bg);
-        expression.setTextColor(dark ? 0xFFADB8CC : 0xFF778198);
-        result.setTextColor(fg);
-        View root = findViewById(android.R.id.content);
-        root.setBackgroundColor(bg);
+        applyTheme();
         Toast.makeText(this, dark ? "Dark theme" : "Light theme", Toast.LENGTH_SHORT).show();
+    }
+
+    private GradientDrawable rounded(int color, int radiusDp, int strokeColor) {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(color);
+        d.setCornerRadius(radiusDp * getResources().getDisplayMetrics().density);
+        if (strokeColor != Color.TRANSPARENT) d.setStroke(
+            Math.max(1, (int)getResources().getDisplayMetrics().density), strokeColor);
+        return d;
+    }
+
+    private void applyTheme() {
+        int background = dark ? 0xFF101522 : 0xFFF3F5FA;
+        int panel = dark ? 0xFF1B2435 : Color.WHITE;
+        int number = dark ? 0xFF263249 : Color.WHITE;
+        int function = dark ? 0xFF263653 : 0xFFE9EDFF;
+        int operator = dark ? 0xFF2B3B5C : 0xFFE2E9FF;
+        int primary = dark ? 0xFFF1F5FF : 0xFF1D2942;
+        int secondary = dark ? 0xFFB6C3DC : 0xFF5575C7;
+        int muted = dark ? 0xFF9BAAC4 : 0xFF8794AD;
+        int outline = dark ? 0xFF303B50 : 0xFFE8EBF2;
+
+        findViewById(R.id.screenRoot).setBackgroundColor(background);
+        findViewById(R.id.displayPanel).setBackground(rounded(panel, 30, outline));
+        findViewById(R.id.keypad).setBackgroundColor(Color.TRANSPARENT);
+        findViewById(R.id.converterButton).setBackground(rounded(function, 20, Color.TRANSPARENT));
+        findViewById(R.id.historyButton).setBackground(rounded(panel, 50, outline));
+        findViewById(R.id.themeButton).setBackground(rounded(panel, 50, outline));
+        findViewById(R.id.brandTitle).setTextColor(primary);
+        findViewById(R.id.brandSubtitle).setTextColor(muted);
+        findViewById(R.id.footerLabel).setTextColor(muted);
+        expression.setTextColor(muted);
+        result.setTextColor(primary);
+        ((TextView)findViewById(R.id.converterButton)).setTextColor(secondary);
+
+        GridLayout grid = findViewById(R.id.keypad);
+        for (int i = 0; i < grid.getChildCount(); i++) {
+            View view = grid.getChildAt(i);
+            if (!(view instanceof Button)) continue;
+            Button key = (Button)view;
+            String tag = String.valueOf(key.getTag());
+            int color, text;
+            if (tag.equals("=")) {
+                color = 0xFF557CF0; text = Color.WHITE;
+            } else if (tag.equals("/") || tag.equals("*") || tag.equals("-") || tag.equals("+") || tag.equals("AC") || tag.equals("⌫")) {
+                color = operator; text = secondary;
+            } else if (tag.matches("[0-9.]")) {
+                color = number; text = primary;
+            } else {
+                color = function; text = secondary;
+            }
+            key.setBackground(rounded(color, 22, dark ? Color.TRANSPARENT : outline));
+            key.setTextColor(text);
+        }
+        getWindow().setStatusBarColor(background);
+        getWindow().setNavigationBarColor(background);
+        getWindow().getDecorView().setSystemUiVisibility(dark ? 0 :
+            View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
     }
 
     private static class Parser {
