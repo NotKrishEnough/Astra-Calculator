@@ -1,0 +1,11 @@
+<resources>
+    <style name="Key">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">54dp</item>
+        <item name="android:layout_columnWeight">1</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">#24304A</item>
+        <item name="android:backgroundTint">#FFFFFF</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+</resources>
