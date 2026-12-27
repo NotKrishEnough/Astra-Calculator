@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="18dp" android:background="#F4F6FA">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="8dp" android:paddingBottom="18dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="ASTRA" android:textStyle="bold" android:textSize="22sp" android:textColor="#172033" android:letterSpacing="0.12"/>
+        <Button android:id="@+id/historyButton" android:layout_width="wrap_content" android:layout_height="42dp" android:text="History" />
+        <Button android:id="@+id/themeButton" android:layout_width="wrap_content" android:layout_height="42dp" android:text="◐" />
+    </LinearLayout>
+    <TextView android:id="@+id/expression" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:gravity="bottom|end" android:text="" android:textColor="#778198" android:textSize="23sp"
+        android:maxLines="2" android:padding="8dp"/>
+    <TextView android:id="@+id/result" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="end" android:text="0" android:textColor="#172033" android:textSize="48sp"
+        android:maxLines="1" android:ellipsize="start" android:padding="8dp"/>
+    <Button android:id="@+id/converterButton" android:layout_width="match_parent" android:layout_height="48dp"
+        android:text="UNIT CONVERTER" android:layout_marginTop="12dp" android:layout_marginBottom="10dp"/>
+    <GridLayout android:id="@+id/keypad" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:columnCount="4" android:rowCount="6" android:alignmentMode="alignMargins" android:useDefaultMargins="true">
+        <Button android:tag="sin(" android:text="sin" style="@style/Key"/>
+        <Button android:tag="cos(" android:text="cos" style="@style/Key"/>
+        <Button android:tag="tan(" android:text="tan" style="@style/Key"/>
+        <Button android:tag="⌫" android:text="⌫" style="@style/Key"/>
+        <Button android:tag="ln(" android:text="ln" style="@style/Key"/>
+        <Button android:tag="log(" android:text="log" style="@style/Key"/>
+        <Button android:tag="sqrt(" android:text="√" style="@style/Key"/>
+        <Button android:tag="(" android:text="(" style="@style/Key"/>
+        <Button android:tag="7" android:text="7" style="@style/Key"/>
+        <Button android:tag="8" android:text="8" style="@style/Key"/>
+        <Button android:tag="9" android:text="9" style="@style/Key"/>
+        <Button android:tag="/" android:text="÷" style="@style/Key"/>
+        <Button android:tag="4" android:text="4" style="@style/Key"/>
+        <Button android:tag="5" android:text="5" style="@style/Key"/>
+        <Button android:tag="6" android:text="6" style="@style/Key"/>
+        <Button android:tag="*" android:text="×" style="@style/Key"/>
+        <Button android:tag="1" android:text="1" style="@style/Key"/>
+        <Button android:tag="2" android:text="2" style="@style/Key"/>
+        <Button android:tag="3" android:text="3" style="@style/Key"/>
+        <Button android:tag="-" android:text="−" style="@style/Key"/>
+        <Button android:tag="0" android:text="0" style="@style/Key"/>
+        <Button android:tag="." android:text="." style="@style/Key"/>
+        <Button android:tag="=" android:text="=" style="@style/Key"/>
+        <Button android:tag="+" android:text="+" style="@style/Key"/>
+        <Button android:tag="π" android:text="π" style="@style/Key"/>
+        <Button android:tag="^" android:text="xʸ" style="@style/Key"/>
+        <Button android:tag=")" android:text=")" style="@style/Key"/>
+        <Button android:tag="AC" android:text="AC" style="@style/Key"/>
+    </GridLayout>
+</LinearLayout>
